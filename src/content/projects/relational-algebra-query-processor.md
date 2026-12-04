@@ -8,6 +8,6 @@ links:
   repo: https://github.com/Siddigz/Relational-Algebra-Query-Processor
 cover: ../../assets/projects/relational-algebra-query-processor/cover.png
 coverAlt: A nested query drawn as a tree of project, select and union steps, beside the rows it returns.
-order: 5
+order: 6
 coverFit: contain
 ---

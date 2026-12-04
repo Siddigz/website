@@ -205,10 +205,12 @@ test('experience lists three roles and no descriptions', async ({ page }) => {
 
 test('proof strip shows the awards as worded', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#proof li')).toHaveCount(5);
+  await expect(page.locator('#proof li')).toHaveCount(6);
   await expect(page.locator('#proof li').nth(0)).toContainText('People’s Choice');
   await expect(page.locator('#proof li').nth(0)).toContainText('cuHacking 7');
   await expect(page.locator('#proof li').nth(1)).toContainText('Best AI for Environmental Impact');
+  await expect(page.locator('#proof li').nth(2)).toContainText('Campus Pet Peeve track winner');
+  await expect(page.locator('#proof li').nth(2)).toContainText('BYOB 2026');
 });
 
 test('each award links where proof.yaml says, or nowhere', async ({ page }) => {

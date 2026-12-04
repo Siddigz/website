@@ -33,7 +33,9 @@ const site = await getSite();
 
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    /* As many columns as fit, but never more than three: six items then sit three and three
+       on a laptop instead of five and one. A column is at least a third of the row. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, (100% - 2 * var(--space-4)) / 3)), 1fr));
     gap: var(--space-4);
     padding: var(--space-5);
     border-radius: var(--radius-card);

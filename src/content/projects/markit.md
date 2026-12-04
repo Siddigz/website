@@ -8,6 +8,6 @@ links:
   repo: https://github.com/Siddigz/Markit
 cover: ../../assets/projects/markit/cover.png
 coverAlt: A terminal run of Markit accepting three submissions, rejecting a late one and grading each against the marking scheme.
-order: 4
+order: 5
 coverFit: contain
 ---
