@@ -9,13 +9,18 @@ best-ai-environment:
   detail: AGI Ventures Canada Hackathon 3.0
   link: https://www.linkedin.com/feed/update/urn:li:activity:7372464027039412224/
   order: 2
+campus-pet-peeve:
+  label: Campus Pet Peeve track winner
+  detail: BYOB 2026
+  link: https://www.linkedin.com/feed/update/urn:li:activity:7533574427632893952/
+  order: 3
 scholarship:
   # One scholarship promised on admission, paid under a different name each year.
   label: $16,000 in scholarships
   detail:
     - Faculty Scholarship, 2024
     - Jacob Freedman Scholarship, 2025 & 2026
-  order: 3
+  order: 4
 honour-list:
   label: Deans’ Honour List
   # A list shows each entry on its own line.
@@ -23,8 +28,8 @@ honour-list:
     - 2024–25
     - 2025–26
   link: https://carleton.ca/awards/awards/deans-honour-list/
-  order: 4
+  order: 5
 gpa:
   label: GPA 3.96/4.00
   detail: Carleton University
-  order: 5
+  order: 6

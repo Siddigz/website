@@ -10,5 +10,5 @@ links:
 cover: ../../assets/projects/schedule-scoop/cover.png
 coverAlt: The ScheduleScoop popup with Winter 2027 and Google Calendar selected, beside a message saying 14 events were added to Google Calendar.
 coverFit: contain
-order: 1
+order: 2
 ---

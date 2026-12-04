@@ -43,12 +43,13 @@ describe('projects', () => {
     expect(bySlug(slug).body.trim()).toBe('');
   });
 
-  it('words the two awards exactly', () => {
+  it('words the three awards exactly', () => {
     expect(bySlug('curiding').data.award).toEqual({ name: 'People’s Choice', event: 'cuHacking 7' });
     expect(bySlug('ecocart').data.award).toEqual({
       name: 'Best AI for Environmental Impact',
       event: 'AGI Ventures Canada Hackathon 3.0',
     });
+    expect(bySlug('studybuddy').data.award).toEqual({ name: 'Campus Pet Peeve track winner', event: 'BYOB 2026' });
   });
 
   it('links both cuRiding repositories', () => {
