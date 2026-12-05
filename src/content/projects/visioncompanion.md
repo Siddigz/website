@@ -13,6 +13,10 @@ result: A live app built at Hack the Hill III that speaks hazards in English and
 cover: ../../assets/projects/visioncompanion/cover.jpg
 coverAlt: The VisionCompanion hazard map of downtown Ottawa, with coloured markers for potholes, uneven pavement and crossings.
 gallery:
+  - src: ../../assets/projects/visioncompanion/phone-walk.jpg
+    alt: Walking with VisionCompanion on a phone. The camera view shows a stop sign at a crosswalk and the alert card reads Stop sign ahead.
+  - src: ../../assets/projects/visioncompanion/phone-walk-fr.jpg
+    alt: The same walk in French. The alert card reads Panneau d’arrêt devant and the buttons read Qu’y a-t-il devant ? and Arrêter.
   - src: ../../assets/projects/visioncompanion/phone-near-me.jpg
     alt: The VisionCompanion start screen on a phone, with setup steps, a nearby-potholes summary and a Start walk button.
   - src: ../../assets/projects/visioncompanion/phone-map.jpg
