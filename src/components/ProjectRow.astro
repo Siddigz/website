@@ -35,6 +35,7 @@ const { data } = Astro.props.project;
         )
       }
       {data.links.live && <a href={data.links.live} aria-label={`Live: ${data.title}`}>Live</a>}
+      {data.links.demo && <a href={data.links.demo} aria-label={`Try it: ${data.title}`}>Try it</a>}
       {data.links.video && <a href={data.links.video} aria-label={`Demo: ${data.title}`}>Demo</a>}
     </div>
   </div>

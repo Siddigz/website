@@ -1,0 +1,25 @@
+/* What the demo pages add to the website's own tokens.css and base.css (in /theme). */
+@font-face { font-family: Figtree; src: url('figtree.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url('bricolage.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+:root { --font-figtree: Figtree, system-ui, sans-serif; --font-bricolage: 'Bricolage Grotesque', system-ui, sans-serif; }
+[hidden] { display: none !important; }
+
+.site-header { position: sticky; inset-block-start: 0; z-index: var(--layer-header); border-block-end: var(--border-width) solid var(--color-border); background: var(--color-bg); }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); padding-block: var(--space-4); }
+.nav a { color: var(--color-text-muted); font-size: var(--text-sm); font-weight: var(--weight-medium); text-decoration: none; }
+.nav a:hover { color: var(--color-text); text-decoration: underline; }
+.nav .home { margin-inline-end: auto; color: var(--color-text); font-size: var(--text-base); font-weight: var(--weight-bold); }
+
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.page > p { max-inline-size: var(--measure); }
+.page > h2 { font-size: var(--text-xl); margin-block-start: var(--space-4); }
+.lead { font-size: var(--text-xl); line-height: var(--leading-tight); }
+.back { justify-self: start; font-weight: var(--weight-medium); }
+.card { padding: var(--space-5); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.list { display: grid; gap: var(--space-4); max-inline-size: var(--media-width); }
+.list h2 { font-size: var(--text-lg); }
+.list a { color: var(--color-text); }
+.button { cursor: pointer; }
+.button.main { --color-button-edge: var(--color-button-edge-main); background: var(--color-accent); color: var(--color-on-accent); }
+.button:disabled { opacity: .5; cursor: not-allowed; translate: none; }
+@media (max-width: 30rem) { .nav { column-gap: var(--space-4); } }

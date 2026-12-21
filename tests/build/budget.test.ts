@@ -7,12 +7,15 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { BUILT, EMAIL_PATTERN, readYaml, textFiles } from '../content/helpers';
+import { BUILT, EMAIL_PATTERN, demoPaths, isDemoFile, readYaml, textFiles } from '../content/helpers';
 
 const DIST = BUILT;
 const JS_BUDGET_BYTES = 60 * 1024;
 
-const built = textFiles(DIST);
+// The site's own files. The demos are checked by their own rules at the end.
+const everyFile = textFiles(DIST);
+const built = everyFile.filter(([path]) => !isDemoFile(path));
+const demos = everyFile.filter(([path]) => isDemoFile(path));
 const pages = built.filter(([path]) => path.endsWith('.html'));
 
 describe('built site', () => {
@@ -51,7 +54,7 @@ describe('built site', () => {
       /<(?:img|source|iframe|video|audio|embed)\b[^>]*\b(?:src|srcset)="(https?:)?\/\/[^"]+"/g,
     ];
     const cssLoads = /(?:url\(\s*["']?|@import\s+["'])(https?:)?\/\/[^)"']+/g;
-    const external = built.flatMap(([path, text]) => {
+    const external = everyFile.flatMap(([path, text]) => {
       const patterns = path.endsWith('.css') ? [cssLoads] : path.endsWith('.html') ? [...loads, cssLoads] : [];
       return patterns.flatMap((pattern) => (text.match(pattern) ?? []).map((hit) => `${path}: ${hit}`));
     });
@@ -71,8 +74,8 @@ describe('built site', () => {
 
   it('no built file holds a mail link with an address in it, in the pages or in the server function', () => {
     // The Email button fetches the address when pressed. Its script holds only the bare prefix.
-    const everything = [...built, ...textFiles(join(BUILT, '..', 'functions'))];
-    expect(everything.length).toBeGreaterThan(built.length);
+    const everything = [...everyFile, ...textFiles(join(BUILT, '..', 'functions'))];
+    expect(everything.length).toBeGreaterThan(everyFile.length);
     const hits = everything.filter(([, text]) => /mailto:[^"'`\s)]*@/.test(text) || /href=["']mailto:/.test(text)).map(([path]) => path);
     expect(hits).toEqual([]);
   });
@@ -110,7 +113,7 @@ describe('built site', () => {
   });
 
   it('no built file contains an email address', () => {
-    const hits = built.flatMap(([path, text]) =>
+    const hits = everyFile.flatMap(([path, text]) =>
       (text.match(EMAIL_PATTERN) ?? []).map((hit) => `${path}: ${hit}`),
     );
     expect(hits).toEqual([]);
@@ -205,5 +208,39 @@ describe('built site', () => {
       expect(html, path).toMatch(/<meta name="description" content="[^"]+"/);
       expect(html, path).toContain(`<link rel="canonical" href="${origin}/`);
     }
+  });
+
+  describe('browser demos', () => {
+    const demoPages = demos.filter(([path]) => path.endsWith('.html'));
+
+    it('every demo address named in the content files has a page', () => {
+      expect(demoPaths().length).toBeGreaterThan(0);
+      for (const path of demoPaths()) expect(existsSync(join(DIST, path, 'index.html')), path).toBe(true);
+    });
+
+    it('every demo page carries a policy that lets it load only this site and contact nothing', () => {
+      expect(demoPages.length).toBeGreaterThanOrEqual(demoPaths().length);
+      for (const [path, html] of demoPages) {
+        const policy = /<meta http-equiv="content-security-policy" content="([^"]*)"/i.exec(html)?.[1] ?? '';
+        const rules = Object.fromEntries(policy.split(';').map((part) => part.trim().split(/ (.*)/).slice(0, 2)));
+        expect(rules['default-src'], path).toBe("'self'");
+        expect(rules['connect-src'], path).toBe("'none'");
+        expect(rules['object-src'], path).toBe("'none'");
+        expect(rules['base-uri'], path).toBe("'self'");
+        expect(rules['form-action'], path).toBe("'none'");
+        expect(policy, path).not.toMatch(/https?:|\*|unsafe-eval/);
+      }
+    });
+
+    it('the styles and fonts the demos use are copies of this site’s own', () => {
+      for (const name of ['tokens.css', 'base.css']) {
+        expect(readFileSync(join(DIST, 'demo-assets', name), 'utf8'), name).toBe(readFileSync(join('src/styles', name), 'utf8'));
+      }
+    });
+
+    it('the home page loads nothing from the demos', () => {
+      const html = readFileSync(join(DIST, 'index.html'), 'utf8');
+      expect(html).not.toMatch(/(?:src|href)="\/(?:demo-assets|projects\/[^"]+\.(?:js|css))/);
+    });
   });
 });

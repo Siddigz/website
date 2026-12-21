@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="content-security-policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScheduleScoop demo</title>
+<meta name="description" content="Try the ScheduleScoop Chrome extension on a sample timetable.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demo-assets/tokens.css">
+<link rel="stylesheet" href="/demo-assets/base.css">
+<link rel="stylesheet" href="/demo-assets/demos.css">
+<link rel="stylesheet" href="/projects/schedule-scoop/demo.css">
+<script src="/projects/schedule-scoop/demo.js"></script>
+</head>
+<body>
+<header class="site-header"><nav class="nav container" aria-label="Main">
+<a class="home" href="/">Siddig Ahmed</a>
+<a href="/#projects">Projects</a>
+<a href="/#playground">Playground</a>
+<a href="/#about">About</a>
+</nav></header>
+<main><div class="page section container">
+<a class="back" href="/#projects"><span aria-hidden="true">←</span> Back to projects</a>
+<h1>ScheduleScoop</h1>
+<p class="lead">A Chrome extension that moves a Carleton timetable into your calendar. Pick a calendar and press Export.</p>
+<p class="note"><strong>Demo:</strong> this runs the extension’s own code on a made-up timetable. The .ics file is real. Google and Outlook are simulated, so nothing is sent.</p>
+<div class="stage">
+<section aria-labelledby="popup-title"><h2 id="popup-title">The extension</h2>
+<iframe id="popup" title="ScheduleScoop popup" src="/projects/schedule-scoop/ext/popup.html"></iframe></section>
+<section aria-labelledby="page-title"><h2 id="page-title">Sample timetable page</h2>
+<iframe id="central" title="Sample timetable page" src="/projects/schedule-scoop/ext/central.html"></iframe></section>
+</div>
+<section id="result" aria-live="polite" hidden>
+<h2 id="result-title"></h2>
+<p class="muted">Each row is one repeating event. Holidays and reading week are left out automatically.</p>
+<div class="scroll card"><table><thead><tr><th>Class</th><th>When</th><th>Repeats</th><th>Where</th><th>Dates skipped</th></tr></thead><tbody id="events"></tbody></table></div>
+</section>
+<p class="muted links"><a href="https://chromewebstore.google.com/detail/schedulescoop/fhloginfacgjcacojgicnfbbgiejfego">Get it on the Chrome Web Store</a> · <a href="https://github.com/Siddigz/schedule-scoop">Source on GitHub</a> (<a href="/projects/schedule-scoop/ext/LICENSE">GPL-3.0</a>)</p>
+</div></main></body></html>

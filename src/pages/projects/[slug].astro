@@ -68,6 +68,27 @@ const repoName = (url: string) => url.replace(/\/$/, '').split('/').pop() ?? url
 
     <div class="body"><Content /></div>
 
+    {
+      data.reports && (
+        <section class="reports" aria-labelledby="reports-title">
+          <h2 id="reports-title">Interactive reports</h2>
+          <p class="muted">{data.reports.lead}</p>
+          <ul role="list">
+            {data.reports.items.map((report) => (
+              <li>
+                <h3>
+                  <a href={report.href}>
+                    {report.title} <span aria-hidden="true">→</span>
+                  </a>
+                </h3>
+                <p class="muted">{report.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
     <div class="media">
       {data.cover && <Image class="lead" src={data.cover} alt={data.coverAlt ?? ''} width={1200} data-transition-image />}
       {data.gallery?.map((image) => <Image src={image.src} alt={image.alt} width={800} />)}
@@ -137,6 +158,55 @@ const repoName = (url: string) => url.replace(/\/$/, '').split('/').pop() ?? url
   .body :global(h2) {
     margin-block-start: var(--space-4);
     font-size: var(--text-xl);
+  }
+
+  .reports {
+    display: grid;
+    gap: var(--space-3);
+    max-inline-size: var(--media-width);
+  }
+
+  .reports h2 {
+    font-size: var(--text-xl);
+  }
+
+  .reports ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--report-card-min), 1fr));
+    gap: var(--space-4);
+    margin-block-start: var(--space-2);
+  }
+
+  /* The whole card is the link's target. */
+  .reports li {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .reports li:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .reports a {
+    color: var(--color-text);
+  }
+
+  .reports a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .reports li p {
+    font-size: var(--text-sm);
   }
 
   .back {

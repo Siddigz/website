@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { pagePaths, readYaml } from '../content/helpers';
+import { pagePaths, readProjects, readYaml } from '../content/helpers';
+
+const hasReports = (path: string) => readProjects().some(({ slug, data }) => path === `/projects/${slug}` && data.reports);
 
 const site = readYaml('src/content/site.yaml').main;
 
@@ -34,6 +36,7 @@ test.describe('without JavaScript', () => {
         'Problem',
         'What I built',
         'Result',
+        ...(hasReports(path) ? ['Interactive reports'] : []),
       ]);
       await expect(page.locator('main img').first()).toBeVisible();
       await expect(page.getByRole('link', { name: 'Repository' }).first()).toBeVisible();

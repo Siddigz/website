@@ -1,0 +1,12 @@
+.note { padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--color-tint-c); }
+.stage { display: grid; grid-template-columns: 362px minmax(0, 1fr); gap: var(--space-5); margin-block-start: var(--space-4); }
+.stage h2 { font-size: var(--text-lg); margin-block-end: var(--space-3); }
+iframe { display: block; inline-size: 100%; block-size: 520px; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-card); background: var(--color-paper); box-shadow: var(--shadow-card); }
+#popup { max-inline-size: 362px; }
+#result { margin-block-start: var(--space-4); }
+#result h2 { font-size: var(--text-xl); }
+.scroll { overflow-x: auto; padding: 0; margin-block-start: var(--space-3); }
+table { border-collapse: collapse; inline-size: 100%; font-size: var(--text-sm); }
+th, td { text-align: start; vertical-align: top; padding: var(--space-3) var(--space-4); border-block-end: var(--border-width) solid var(--color-border); }
+tr:last-child td { border-block-end: 0; }
+@media (max-width: 800px) { .stage { grid-template-columns: minmax(0, 1fr); } #central { block-size: 420px; } }

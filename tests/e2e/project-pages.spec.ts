@@ -17,6 +17,7 @@ for (const [i, slug] of FEATURED.entries()) {
       'Problem',
       'What I built',
       'Result',
+      ...(data.reports ? ['Interactive reports'] : []),
     ]);
     await expect(page.getByRole('link', { name: 'Repository' }).first()).toHaveAttribute(
       'href',
@@ -70,6 +71,25 @@ test('a project with a post about it links to that post, and the others do not',
     const link = page.getByRole('link', { name: 'LinkedIn post' });
     await expect(link).toHaveCount(data.links?.post ? 1 : 0);
     if (data.links?.post) await expect(link).toHaveAttribute('href', data.links.post);
+  }
+});
+
+test('a project with reports lists them, each linking to its address, and the others have no such section', async ({ page }) => {
+  const projects = readProjects().filter((project) => project.data.featured !== undefined);
+  expect(projects.some((project) => project.data.reports)).toBe(true);
+  for (const { slug, data } of projects) {
+    await page.goto(`/projects/${slug}`);
+    const section = page.getByRole('region', { name: 'Interactive reports' });
+    await expect(section).toHaveCount(data.reports ? 1 : 0);
+    if (!data.reports) continue;
+    await expect(section.getByText(data.reports.lead)).toBeVisible();
+    const links = section.getByRole('link');
+    await expect(links).toHaveCount(data.reports.items.length);
+    for (const [index, item] of data.reports.items.entries()) {
+      await expect(links.nth(index)).toHaveAttribute('href', item.href);
+      await expect(links.nth(index)).toContainText(item.title);
+      await expect(section.getByText(item.summary)).toBeVisible();
+    }
   }
 });
 
