@@ -69,7 +69,14 @@ export const explainerSlugs = (): string[] =>
     .filter((name) => name.endsWith('.md'))
     .map((name) => name.replace(/\.md$/, ''));
 
-/** Addresses the host forwards to the demos project: no page is built for them here. */
+/**
+ * Folders of the built site that hold the browser demos: files kept in public/, some of them
+ * other projects' own pages and libraries, so the rules for this site's pages do not fit them.
+ */
+export const DEMO_FOLDERS = ['projects/schedule-scoop/', 'projects/pdf-merger/', 'projects/alternative-signals/reports/', 'demo-assets/'];
+export const isDemoFile = (path: string, root = BUILT): boolean => DEMO_FOLDERS.some((folder) => path.startsWith(join(root, folder)));
+
+/** Addresses of the demos: pages kept in public/, not built from content. */
 export const demoPaths = (): string[] =>
   readProjects().flatMap(({ data }) => [data.links?.demo, ...(data.reports?.items ?? []).map((item: { href: string }) => item.href)].filter(Boolean));
 

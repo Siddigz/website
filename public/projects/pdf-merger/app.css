@@ -1,0 +1,20 @@
+.merger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin-block-start: var(--space-4); }
+#files { display: flex; flex-direction: column; min-block-size: 20rem; }
+#drop-zone { display: grid; align-content: center; gap: var(--space-4); border: 2px dashed var(--color-button-edge); text-align: center; padding-block: var(--space-6); }
+#drop-zone.over { border-color: var(--color-accent); background: var(--color-tint-a); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
+.button { position: relative; }
+.button input { position: absolute; inset: 0; opacity: 0; inline-size: 100%; cursor: pointer; }
+.button:focus-within { outline: var(--focus-width) solid var(--color-accent); outline-offset: var(--focus-width); }
+.finish { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-block-start: auto; padding-block-start: var(--space-5); }
+#message { flex: 1 1 12rem; overflow-wrap: anywhere; }
+#message.error { color: var(--color-wrong); }
+#message.ok { font-weight: var(--weight-label); }
+#files h2 { font-size: var(--text-xl); }
+#file-list { list-style: none; padding: 0; margin-block-start: var(--space-3); display: grid; gap: var(--space-2); }
+#file-list li { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); cursor: grab; }
+#file-list li.over { border-color: var(--color-accent); }
+#file-list span { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.icon { min-inline-size: 2.75rem; min-block-size: 2.75rem; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-full); background: none; cursor: pointer; }
+.icon:disabled { opacity: .35; cursor: default; }
+@media (max-width: 800px) { .merger { grid-template-columns: minmax(0, 1fr); } #files { min-block-size: 0; } }

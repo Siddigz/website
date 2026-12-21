@@ -1,0 +1,8 @@
+/* Maps the generated reports' own colours onto the website's. Charts keep their white paper. */
+html:root { color-scheme: light dark; --bg: var(--color-bg); --ink: var(--color-text); --ink2: var(--color-text-muted); --line: var(--color-border); --card: var(--color-surface); }
+body { font-family: var(--font-sans); }
+main { max-width: none; padding: var(--space-7) max(var(--gutter), (100% - var(--content-width)) / 2 + var(--gutter)); }
+main h1 { font-size: var(--text-2xl); margin: var(--space-4) 0 var(--space-3); }
+main h2 { font-size: var(--text-xl); margin: var(--space-6) 0 var(--space-3); }
+main p, main ul { margin-block: var(--space-3); }
+.chart, .wrap, .plot { border-radius: var(--radius-lg); }
