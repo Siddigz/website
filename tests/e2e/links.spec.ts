@@ -1,8 +1,11 @@
 import { test, expect } from '@playwright/test';
-import { pagePaths, textFiles } from '../content/helpers';
+import { demoPaths, pagePaths, textFiles } from '../content/helpers';
 
 test('every internal link resolves', async ({ page, request }) => {
   const seen = new Set<string>();
+  // Demos are answered by the host, which forwards them; the test build has no such forwarding.
+  const demos = new Set(demoPaths());
+  expect(demos.size).toBeGreaterThan(0);
   const queue = ['/'];
   while (queue.length > 0) {
     const path = queue.pop()!;
@@ -15,7 +18,7 @@ test('every internal link resolves', async ({ page, request }) => {
     const hrefs = await page
       .locator('a[href^="/"]')
       .evaluateAll((links) => links.map((link) => new URL((link as HTMLAnchorElement).href).pathname));
-    queue.push(...hrefs);
+    queue.push(...hrefs.filter((href) => !demos.has(href)));
   }
   // The home page, one page per featured project and one per explainer, and nothing else.
   expect([...seen].sort()).toEqual(pagePaths().sort());

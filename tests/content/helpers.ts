@@ -69,6 +69,10 @@ export const explainerSlugs = (): string[] =>
     .filter((name) => name.endsWith('.md'))
     .map((name) => name.replace(/\.md$/, ''));
 
+/** Addresses the host forwards to the demos project: no page is built for them here. */
+export const demoPaths = (): string[] =>
+  readProjects().flatMap(({ data }) => [data.links?.demo, ...(data.reports?.items ?? []).map((item: { href: string }) => item.href)].filter(Boolean));
+
 export const pagePaths = (): string[] => [
   '/',
   ...featuredSlugs().map((slug) => `/projects/${slug}`),

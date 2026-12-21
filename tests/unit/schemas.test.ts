@@ -50,6 +50,19 @@ describe('projectSchema', () => {
     expect(schema.safeParse({ ...base, links }).success).toBe(true);
     expect(schema.safeParse({ ...base, links: { ...links, post: 'see my profile' } }).success).toBe(false);
   });
+  it('takes only an address under /projects for a demo', () => {
+    const demo = (value: string) => schema.safeParse({ ...base, links: { ...base.links, demo: value } }).success;
+    expect(demo('/projects/pdf-merger')).toBe(true);
+    expect(demo('https://example.com/demo')).toBe(false);
+    expect(demo('/playground/x')).toBe(false);
+  });
+  it('lists reports only on a featured project, each at an address under its reports folder', () => {
+    const reports = { lead: 'Charts.', items: [{ title: 'One', summary: 'It held.', href: '/projects/x/reports/one' }] };
+    const featured = { ...base, featured: 1, result: 'Won.', cover: './c.png', coverAlt: 'c' };
+    expect(schema.safeParse({ ...featured, reports }).success).toBe(true);
+    expect(schema.safeParse({ ...base, reports }).success).toBe(false);
+    expect(schema.safeParse({ ...featured, reports: { ...reports, items: [{ ...reports.items[0], href: 'https://example.com' }] } }).success).toBe(false);
+  });
   it('accepts only known cover fits', () => {
     const withCover = { ...base, cover: './c.png', coverAlt: 'c' };
     expect(schema.safeParse({ ...withCover, coverFit: 'contain' }).success).toBe(true);

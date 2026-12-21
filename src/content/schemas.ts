@@ -10,6 +10,12 @@ export { CATEGORIES, CATEGORY_LABELS, type Category } from './categories';
 
 const OWNER_REPO_PREFIX = 'https://github.com/Siddigz/';
 
+/**
+ * A demo's address on this site. The host forwards these addresses to the demos project
+ * (see the rewrites in vercel.json), so no page for them is built here.
+ */
+const demoPath = z.string().regex(/^\/projects\/[a-z0-9-]+(\/reports\/[a-z0-9-]+)?$/, 'Use /projects/<slug> or /projects/<slug>/reports/<name>');
+
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use YYYY-MM');
 const ownerRepo = z
   .url()
@@ -33,6 +39,8 @@ export function projectSchema<Image extends z.ZodType>(image: () => Image) {
           extraRepos: z.array(ownerRepo).optional(),
           live: z.url().optional(),
           video: z.url().optional(),
+          /** A version of the project that runs in the browser. */
+          demo: demoPath.optional(),
           /** A public post about the project, such as the announcement of an award. */
           post: z.url().optional(),
         })
@@ -54,6 +62,13 @@ export function projectSchema<Image extends z.ZodType>(image: () => Image) {
        * heading sits in one corner. Left out, the most eye-catching part is kept (best for photos).
        */
       previewPosition: z.enum(['left top', 'top', 'center', 'bottom']).optional(),
+      /** Interactive reports, listed on the project's page. Only a featured project has a page. */
+      reports: z
+        .object({
+          lead: z.string().min(1),
+          items: z.array(z.object({ title: z.string().min(1), summary: z.string().min(1), href: demoPath })).min(1),
+        })
+        .optional(),
       gallery: z.array(z.object({ src: image(), alt: z.string().min(1) })).optional(),
     })
     .superRefine((project, context) => {
@@ -68,6 +83,9 @@ export function projectSchema<Image extends z.ZodType>(image: () => Image) {
         if (project.links.repo === undefined) {
           context.addIssue({ code: 'custom', path: ['links', 'repo'], message: 'A featured project needs a repository' });
         }
+      }
+      if (project.reports !== undefined && project.featured === undefined) {
+        context.addIssue({ code: 'custom', path: ['reports'], message: 'Only a featured project has a page to list reports on' });
       }
       if (project.cover !== undefined) {
         require('coverAlt', 'A cover image needs alt text');

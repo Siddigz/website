@@ -11,6 +11,18 @@ result: Tested 7 signals across 40 companies, 261,000+ reviews and 3.0 million i
 cover: ../../assets/projects/alternative-signals/cover.png
 coverAlt: Bar chart of how well seven free signals predict sales surprises and stock returns across 40 companies. Google search has the longest bar.
 coverFit: contain
+reports:
+  lead: The full results, with charts you can hover and zoom.
+  items:
+    - title: Seven signals, 40 companies
+      summary: Google search interest is the one signal that holds up.
+      href: /projects/alternative-signals/reports/signals
+    - title: Copying Congress
+      summary: Copying House members’ trades did no better than luck would explain.
+      href: /projects/alternative-signals/reports/congress
+    - title: Sector rotation
+      summary: Industry momentum worked from 1990, but it has faded.
+      href: /projects/alternative-signals/reports/sectors
 gallery:
   - src: ../../assets/projects/alternative-signals/copying-congress.png
     alt: Line chart of the growth of one dollar from copying trades by members of Congress, tracking the market indexes closely.

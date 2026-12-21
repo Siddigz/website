@@ -387,8 +387,15 @@ test('compact rows appear in their set order and link to GitHub', async ({ page 
     const live = row.getByRole('link', { name: `Live: ${data.title}` });
     await expect(live).toHaveCount(data.links?.live ? 1 : 0);
     if (data.links?.live) await expect(live).toHaveAttribute('href', data.links.live);
+    const demo = row.getByRole('link', { name: `Try it: ${data.title}` });
+    await expect(demo).toHaveCount(data.links?.demo ? 1 : 0);
+    if (data.links?.demo) {
+      await expect(demo).toHaveAttribute('href', data.links.demo);
+      await expect(demo).toHaveText('Try it');
+    }
     await expect(row.locator('img')).toHaveCount(data.cover ? 1 : 0);
   }
+  expect(more.some((slug) => project(slug).data.links?.demo)).toBe(true);
 });
 
 test('a compact row thumbnail shows its whole image unless it is a photo', async ({ page }) => {
